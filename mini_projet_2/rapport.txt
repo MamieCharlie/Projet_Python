@@ -1,0 +1,15 @@
+RAPPORT D'ANALYSE ENERGETIQUE
+
+Nombre de salles : 4
+Nombre total de mesures : 16
+Salle de consommation moyenne maximale : C310
+Salle de consommation moyenne minimale : D012
+Salle de consommation la plus variable : A101
+Salle de température moyenne maximale : C310
+Nombre d'anomalies : 3
+
+Comparaison avec le mini-projet 1 : les moyennes, minimums et maximums
+obtenus par les boucles du mini-projet 1 et par pandas sont identiques
+(voir le détail affiché sur la console).
+
+Relation temperature / consommation : correlation de Pearson = 0.8878. Dans les donnees fournies, plus la temperature augmente, plus la consommation augmente (voir le graphique consommation en fonction de la temperature).

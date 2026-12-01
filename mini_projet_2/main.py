@@ -24,6 +24,10 @@ def main():
         print("Aucune mesure dans le fichier :", sys.argv[1])
         return
 
+    df["Heure"] = df["Heure"].astype(int)
+    df["Consommation"] = df["Consommation"].astype(float)
+    df["Temperature"] = df["Temperature"].astype(float)
+    
     print("--- APERCU DES 5 PREMIERES LIGNES ---")
     print(df.head())
 
