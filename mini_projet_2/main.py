@@ -27,7 +27,7 @@ def main():
     df["Heure"] = df["Heure"].astype(int)
     df["Consommation"] = df["Consommation"].astype(float)
     df["Temperature"] = df["Temperature"].astype(float)
-    
+
     print("--- APERCU DES 5 PREMIERES LIGNES ---")
     print(df.head())
 
@@ -45,10 +45,10 @@ def main():
     moyenne = np.mean(conso)
     ecarts = conso - moyenne
 
-    print("Moyenne :", round(moyenne, 2))
-    print("Minimum :", np.min(conso))
-    print("Maximum :", np.max(conso))
-    print("Ecart-type (ddof=0) :", round(np.std(conso), 2))
+    print("Moyenne globale :", round(moyenne, 2))
+    print("Minimum global :", np.min(conso))
+    print("Maximum global :", np.max(conso))
+    print("Ecart-type global :", round(np.std(conso), 2))
     print("Ecart a la moyenne des 5 premieres mesures :", np.round(ecarts[:5], 2))
 
 
@@ -72,7 +72,9 @@ def main():
 
     print("Salle de consommation moyenne maximale :", stats["Moyenne"].idxmax())
     print("Salle de consommation moyenne minimale :", stats["Moyenne"].idxmin())
-    print("Salle de consommation la plus variable :", stats["Ecart_type"].idxmax())
+    ecarts_type = stats["Ecart_type"].dropna()
+    plus_variable = ecarts_type.idxmax() if not ecarts_type.empty else "aucune"
+    print("Salle de consommation la plus variable :", plus_variable)    
     print("Salle de température moyenne maximale :", stats["Temperature_moyenne"].idxmax())
 
     print("\n--- COMPARAISON MP1 (boucles) / MP2 (pandas) ---")
@@ -159,7 +161,7 @@ def main():
         f"Nombre total de mesures : {len(df)}",
         f"Salle de consommation moyenne maximale : {stats['Moyenne'].idxmax()}",
         f"Salle de consommation moyenne minimale : {stats['Moyenne'].idxmin()}",
-        f"Salle de consommation la plus variable : {stats['Ecart_type'].idxmax()}",
+        f"Salle de consommation la plus variable : {plus_variable}",
         f"Salle de température moyenne maximale : {stats['Temperature_moyenne'].idxmax()}",
         f"Nombre d'anomalies : {total_anomalies}",
         "",
